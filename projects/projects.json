@@ -2,6 +2,7 @@
   "projects": [
     {
       "slug": "moje-slova",
+      "logo": "projects/icons/moje-slova.png",
       "name": "Moje slová",
       "color": "#e0568f",
       "desc": "Picture board for children and adults who need help speaking: tap pictures to build a sentence and the app reads it aloud in Slovak or Czech, with correct word forms. Runs on a voice model on the device, with a web app and an iOS app.",
@@ -13,6 +14,7 @@
     },
     {
       "slug": "walktape",
+      "logo": "projects/icons/walktape.png",
       "color": "#f2b705",
       "name": "WalkTape",
       "icon": "📏",
@@ -38,6 +40,7 @@
     },
     {
       "slug": "prewatchr",
+      "logo": "projects/icons/prewatchr.png",
       "color": "#7b5cff",
       "name": "Prewatchr",
       "icon": "👁️",

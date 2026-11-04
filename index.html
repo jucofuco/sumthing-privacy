@@ -149,6 +149,19 @@
   .project:hover::after { width: 100%; }
   @media (prefers-reduced-motion: reduce) { .project::after { transition: none; } }
   .project-title { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+  .project-icon {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 22%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--c, var(--faint)) 20%, transparent);
+  }
+  .project-icon img { width: 100%; height: 100%; display: block; }
   .project-name {
     font-size: clamp(1.4rem, 4vw, 1.75rem);
     font-weight: 700;
@@ -262,9 +275,13 @@
         const source = p.source && p.source !== p.live
           ? '<a class="source" href="' + esc(p.source) + '">Source code</a>'
           : '';
+        const icon = p.logo
+          ? '<span class="project-icon"><img src="' + esc(p.logo) + '" alt="" width="44" height="44"></span>'
+          : (p.icon ? '<span class="project-icon" aria-hidden="true">' + esc(p.icon) + '</span>' : '');
         const color = /^#[0-9a-f]{6}$/i.test(p.color || '') ? ' style="--c:' + p.color + '"' : '';
         return '<li class="project"' + color + '>' +
           '<div class="project-title">' +
+            icon +
             '<h3 class="project-name">' + (p.live ? '<a href="' + esc(p.live) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</h3>' +
             status +
           '</div>' +
