@@ -121,7 +121,6 @@
   .project {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
     gap: .25rem 1.5rem;
     padding: 1.4rem 0;
     border-bottom: 1px solid var(--line);
@@ -161,7 +160,6 @@
   .project-name a::after { content: ""; position: absolute; inset: 0 -.75rem; border-radius: 6px; }
   .project-name a:focus-visible { outline: none; }
   .project-name a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .project-year { color: var(--faint); font-size: .9375rem; font-variant-numeric: tabular-nums; padding-top: .35rem; }
   .project-desc { grid-column: 1 / -1; color: var(--muted); max-width: 64ch; }
   .project-meta {
     grid-column: 1 / -1;
@@ -267,10 +265,9 @@
         const color = /^#[0-9a-f]{6}$/i.test(p.color || '') ? ' style="--c:' + p.color + '"' : '';
         return '<li class="project"' + color + '>' +
           '<div class="project-title">' +
-            '<h3 class="project-name"><a href="' + esc(p.live) + '">' + esc(p.name) + '</a></h3>' +
+            '<h3 class="project-name">' + (p.live ? '<a href="' + esc(p.live) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</h3>' +
             status +
           '</div>' +
-          (p.year ? '<span class="project-year">' + esc(p.year) + '</span>' : '') +
           '<p class="project-desc">' + esc(p.desc) + '</p>' +
           '<div class="project-meta">' + tech + source + '</div>' +
         '</li>';
